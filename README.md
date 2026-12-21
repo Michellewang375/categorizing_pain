@@ -79,19 +79,3 @@ pip install torch torchvision tensorboard tqdm scikit-learn matplotlib pillow op
 ```
 
 Many scripts have hard-coded absolute paths like `/Users/michellewang/Desktop/...`. Update these to your own data location.
-
-## Known issues
-
-- **TensorFlow version mix:** `model_vgg.py` and the training scripts import `tensorflow._api.v2.compat.v1`, which only exists in TF 2. But `model_resnet.py` and `video_test.py` use TF 1-only APIs (`tf.layers`, `tf.contrib`, `tf.placeholder`). The two groups can't run in the same environment as written.
-- **Double softmax in the VGG:** `VGG.predict` ends with `tf.nn.softmax`, and the training loss then applies `softmax_cross_entropy_with_logits` again. Return the raw logits from the model instead.
-- **Label sets don't match:** `train_vgg.py` trains on 8 classes, but `test_vgg.py` builds the model with 7 classes and reads `datasets/test`. It will fail to restore the 8-class checkpoint.
-- **`painrankdata/`:** the test folder on disk is named `test ` with a trailing space, but the script reads `data/test`.
-- **ResNet-50 model selection:** the "test" split is also the split used to pick the best checkpoint, so the 0.890 figure is optimistic. Vertical flips during training produce upside-down faces, which aren't realistic.
-- **SVM:** `C=2e-7` is very strong regularization. It is probably worth tuning.
-- **`pain_detector.py`:**
-  - `ValueError(...)` is created but never `raise`d.
-  - `np.int` was removed in NumPy ≥ 1.24, so use `int`.
-  - The code crashes if no face is found (`landmarks` is `None`).
-  - Newer `face_alignment` versions rename `LandmarksType._2D` to `TWO_D`.
-- **Face-cleaning scripts:** they compare a NumPy array to `()`, and remove items from a list while looping over it by index, which skips some images.
-- **`opencvdata.py`:** `cv.destoryAllWindows()` is misspelled (`destroyAllWindows`).
