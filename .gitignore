@@ -1,0 +1,26 @@
+# Datasets (face images and pixel CSV/NPY files) are kept out of the repo
+data/
+datasets/
+test_Delaware/
+*.npy
+pain(ind)/*.csv
+Code/*.csv
+
+# Model weights and checkpoints
+model/
+checkpoints/
+pretrained/
+*.pth
+*.pt
+*.ckpt*
+*.pk1
+*.pkl
+
+# Misc
+__pycache__/
+*.pyc
+.DS_Store
+~$*
+*.log
+!deep-learning/logs/classification.log
+*.vsdx
